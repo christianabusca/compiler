@@ -1,0 +1,426 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CMPE 309 exam review</title>
+<meta name="claude:search" content="Study page for a Feedback and Control Systems course. It holds three exams (two long exams and a midterm, 110 multiple-choice questions) with the correct answer and worked steps for each. Switch between an answer key and a quiz mode that scores you, and use the formula sheet tables. Also known as a control systems answer key or exam reviewer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow reading column under a sticky control bar; exam tabs on top, mode and filter below, cards stacked, formula tables last. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#13202C; --ink-2:#4A5B6B; --line:#D3DBE3;
+  --accent:#1D5BBF; --accent-ink:#FFFFFF; --accent-soft:#E3EDFB;
+  --ok:#14744A; --ok-soft:#DDF3E7; --bad:#B0352D; --bad-soft:#FBE4E1; --warn:#9A5B00; --code-bg:#EBF0F5;
+  --f-display:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E151C; --surface:#151F29; --ink:#E7EEF4; --ink-2:#9AAABA; --line:#263441;
+    --accent:#6BA4FF; --accent-ink:#0B1118; --accent-soft:#17283F;
+    --ok:#4FC98B; --ok-soft:#12301F; --bad:#F28B82; --bad-soft:#3A1A19; --warn:#E3A24A; --code-bg:#1B2733; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E151C; --surface:#151F29; --ink:#E7EEF4; --ink-2:#9AAABA; --line:#263441;
+  --accent:#6BA4FF; --accent-ink:#0B1118; --accent-soft:#17283F;
+  --ok:#4FC98B; --ok-soft:#12301F; --bad:#F28B82; --bad-soft:#3A1A19; --warn:#E3A24A; --code-bg:#1B2733; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 20px}
+.hero h1{font-size:clamp(28px,5vw,40px);font-weight:700;margin:8px 0 10px}
+.hero p{margin:0;color:var(--ink-2);max-width:46ch}
+.plot{min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.plot .axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.plot .ref{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.plot .lbl{fill:var(--ink-2);font:10px var(--f-body)}
+.plot .c1,.plot .c2,.plot .c3{fill:none;stroke-width:2;stroke-linejoin:round}
+.plot .c1{stroke:var(--accent)} .plot .c2{stroke:var(--ink)} .plot .c3{stroke:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding-block:10px 10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;font:500 14px var(--f-body);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.tab b{font-family:var(--f-mono);font-weight:500;margin-left:6px;opacity:.8}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:500 13px var(--f-body);color:var(--ink-2);background:transparent;border:0;padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.score{font:13px var(--f-mono);color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.score button{font:500 12px var(--f-body);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+#view{scroll-margin-top:140px;padding-top:18px}
+.exh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+.exh h2{font-size:24px}
+.exh span{font-size:13px;color:var(--ink-2)}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.sheet header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sheet h3{font-size:16px}
+.sheet button{font:500 12px var(--f-body);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+.chip{font:13px var(--f-mono);background:var(--code-bg);border-radius:6px;padding:5px 8px;display:flex;justify-content:space-between;gap:6px}
+.chip span{color:var(--ink-2)} .chip b{font-weight:500}
+
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.qn{font:500 13px var(--f-mono);color:var(--accent);flex:0 0 auto}
+.qt{margin:0;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.calc{margin-left:auto;font:500 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;flex:0 0 auto}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;font:14px/1.4 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button.opt{cursor:pointer}
+button.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ltr{font:500 12px var(--f-mono);color:var(--ink-2);flex:0 0 auto;width:14px}
+.txt{min-width:0;overflow-wrap:anywhere;flex:1 1 auto}
+.tag{font:600 12px var(--f-body);flex:0 0 auto;margin-left:auto;padding-left:8px}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)} .opt.ok .tag,.opt.ok .ltr{color:var(--ok)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)} .opt.bad .tag,.opt.bad .ltr{color:var(--bad)}
+.why{margin-top:12px;font-size:14px;color:var(--ink)}
+.why .k{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:2px}
+.steps{margin:8px 0 0;padding:10px 12px 10px 32px;background:var(--code-bg);border-radius:8px;font:13px/1.6 var(--f-mono);overflow-x:auto}
+.steps li{padding-left:2px}
+.note{margin-top:8px;font-size:13px;background:var(--code-bg);border-radius:8px;padding:8px 12px;color:var(--ink-2)}
+.note b{color:var(--warn);font-weight:600}
+.empty{color:var(--ink-2);padding:24px 0}
+
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.ref h3{font-size:17px;margin-bottom:10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+td code{font:13px var(--f-mono)}
+tr:last-child td{border-bottom:0}
+
+@media (max-width:640px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .q{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">CMPE 309 · Feedback and Control Systems</div>
+      <h1>Exam review with answer key</h1>
+      <p>110 questions from Long Exam 2, Long Exam 3 and the Midterm. Every item has its correct answer and the reasoning, with worked steps on the calculation problems.</p>
+    </div>
+    <div class="plot">
+      <svg id="plot" viewBox="0 0 400 150" role="img" aria-label="Step responses for damping ratios 0.3, 1 and 2, settling to a final value of 1"></svg>
+      <div class="legend">
+        <span><i style="background:var(--warn)"></i>ζ = 0.3 underdamped</span>
+        <span><i style="background:var(--ink)"></i>ζ = 1 critical</span>
+        <span><i style="background:var(--accent)"></i>ζ = 2 overdamped</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose an exam"></div>
+    <div class="tools" id="tools"></div>
+  </div>
+  <div id="view"></div>
+</div>
+
+<script>
+const L=['a','b','c','d'];
+function Q(n,q,o,a,why,steps,note){return {n:n,q:q,o:o,a:a,why:why,steps:steps||null,note:note||null};}
+const EXAMS=[
+{id:'le2',name:'Long Exam 2',meta:'30 items · right minus 0.5 × wrong',scoring:'penalty',qs:[
+Q(1,'The transfer function assumes ____.',['Nonlinear system','Zero initial conditions','Time-varying parameters','Discrete-time signals'],1,'A transfer function is Y(s)/U(s) for a linear time-invariant system with all initial conditions set to zero.'),
+Q(2,'Which defines a zero of a system?',['Root of denominator','Root of characteristic equation','Root of numerator','Pole of system'],2,'Zeros are the roots of the numerator. Roots of the denominator (the characteristic equation) are poles.'),
+Q(3,'For a mass-spring-damper system, the governing equation is based on ____.',["Kirchhoff's law","Newton's second law","Faraday's law","Maxwell's law"],1,'Summing forces on the mass gives M x\'\' + B x\' + K x = F(t), which is Newton\'s second law.'),
+Q(4,'The Laplace transform of a unit step input is ____.',['1/s','s','1','e^(-s)'],0,'L{u(t)} = 1/s. The unit impulse is the one that transforms to 1.'),
+Q(5,'A first-order system has a pole at −a. The time constant is ____.',['s/a','a²','1/a','a'],2,'The response contains e^(−at) = e^(−t/τ), so τ = 1/a.'),
+Q(6,'The impedance of a mass in the Laplace domain is ____.',['K','fv s','M s²','1/s'],2,'Force = M x\'\' becomes M s² X(s), so the mass impedance is M s².'),
+Q(7,'The impedance of a viscous damper is:',['K','fv s','M s²','1/s'],1,'Force = fv x\' becomes fv s X(s), so the damper impedance is fv s.'),
+Q(8,'The steady-state response depends primarily on:',['Initial conditions','System poles only','Transient terms','Input signal'],3,'Transient terms die out. What remains is the forced response, set by the input signal (and the system gain).'),
+Q(9,'What is the pole of the transfer function G(s) = 10/(s + 5)?',['-10','-5','5','Cannot be determined'],1,'The pole is where the denominator is zero.',['Set the denominator to zero: s + 5 = 0','s = -5']),
+Q(10,'Rise time of a first-order system is approximately:',['2.2/a','4/a','1/a','π/a'],0,'Rise time (10% to 90%) is 2.2/a. The 2% settling time is about 4/a.'),
+Q(11,'A system is overdamped when:',['ζ = 0','0 < ζ < 1','ζ = 1','ζ > 1'],3,'ζ > 1 gives two distinct real poles. ζ = 1 is critical damping and 0 < ζ < 1 is underdamped.'),
+Q(12,'A first-order system has:',['Two poles','One pole','No poles','Infinite poles'],1,'The denominator is degree 1, so there is exactly one pole.'),
+Q(13,'Which statement is INCORRECT about gear systems in control modeling?',['Gear ratio affects angular displacement','Reflected inertia depends on square of gear ratio','Gear systems do not affect system dynamics','Gears can modify torque-speed relationship'],2,'Gears reflect inertia, friction and torque across the mesh, so they do change the dynamics.'),
+Q(14,'Which of the following statements is CORRECT regarding translational mechanical systems?',['Force is analogous to velocity','Mass contributes a term proportional to acceleration','Spring force depends on velocity','Damper force depends on displacement'],1,'M x\'\' is the inertial term. Spring force is K x (displacement) and damper force is B x\' (velocity).'),
+Q(15,'Which statement is INCORRECT regarding rotational mechanical systems?',['Moment of inertia is analogous to damping','Torque is analogous to force','Angular displacement is analogous to linear displacement','Viscous friction coefficient corresponds to damping'],0,'Moment of inertia is analogous to mass, not to damping.'),
+Q(16,'A critically damped system has:',['Repeated real poles','Complex poles','No poles','Imaginary poles'],0,'ζ = 1 gives two equal real poles at s = −ωn.'),
+Q(17,'What is the damping ratio of a system with characteristic equation s² + 6s + 25 = 0?',['0.6','1.2','0.3','0.8'],0,'Match the standard form s² + 2ζωn s + ωn².',['ωn² = 25, so ωn = 5','2ζωn = 6, so ζ = 6/(2 × 5) = 0.6','Check: b² − 4ac = 36 − 100 < 0, complex poles, consistent with ζ < 1']),
+Q(18,'Increasing damping ratio will ____.',['Increase overshoot','Reduce overshoot','Increase oscillations','Reduce stability'],1,'Overshoot = exp(−πζ/√(1−ζ²)) falls as ζ rises. More damping means fewer oscillations and no loss of stability.'),
+Q(19,'For gear ratio N2/N1 = 2, reflected inertia becomes ____.',['2J','J/2','4J','J'],2,'Inertia is reflected by the square of the gear ratio.',['(N2/N1)² = 2² = 4','Reflected inertia = 4J'],'Reflecting the other way gives J/4, which is not an option, so 4J is the only choice that matches the square-of-ratio rule.'),
+Q(20,'What is the steady-state value for unit step input of the transfer function G(s) = 10/(s + 2)?',['0','10','2','5'],3,'Use the final value theorem on the step response.',['Y(s) = G(s)/s = 10/(s(s + 2))','y(∞) = lim s→0 of s·Y(s) = 10/(0 + 2)','y(∞) = 5']),
+Q(21,'What is the natural frequency of the characteristic equation s² + 4s + 16 = 0?',['16','8','2','4'],3,'Compare with s² + 2ζωn s + ωn².',['ωn² = 16','ωn = 4 rad/s','Check: ζ = 4/(2 × 4) = 0.5']),
+Q(22,'A pole moving leftward implies ____.',['More oscillation','Slower system','Faster decay','Instability'],2,'A more negative real part means e^(−σt) decays faster. Moving into the right half-plane is what causes instability.'),
+Q(23,'If the damping ratio is 0, system behavior is ____.',['Critically damped','Overdamped','Underdamped','Undamped'],3,'ζ = 0 puts the poles on the imaginary axis, giving sustained oscillation. That is the undamped case.'),
+Q(24,'What is the settling time of a control system with damping ratio of 0.5 and natural frequency of 10 rad/s?',['0.4 s','0.8 s','1.6 s','2.0 s'],1,'Use the 2% settling criterion.',['Ts = 4/(ζωn)','ζωn = 0.5 × 10 = 5','Ts = 4/5 = 0.8 s']),
+Q(25,'If overshoot increases, the damping ratio ____.',['Increases','Decreases','Remains constant','Becomes zero'],1,'Overshoot and damping ratio move in opposite directions. Lower ζ gives a higher peak.'),
+Q(26,'Increasing natural frequency results in ____.',['Faster response','Slower response','More oscillations','Instability'],0,'At a fixed ζ, a higher ωn shortens rise time and settling time, so the response is faster.'),
+Q(27,'A system with transfer function denominator degree higher than numerator is ____.',['Proper','Improper','Unstable','Linear'],0,'Proper means numerator degree ≤ denominator degree. Improper is the reverse.'),
+Q(28,'For gear systems, angular displacement ratio depends on:',['Torque','Speed','Number of teeth','Inertia'],2,'Arc length is equal at the mesh, so θ2/θ1 = N1/N2.'),
+Q(29,'Increasing damping ratio reduces:',['Overshoot','Settling time','Rise time','Gain'],0,'Overshoot always falls as ζ increases.',null,'Rise time gets longer with more damping, and settling time drops only while the system is underdamped, so overshoot is the safest answer.'),
+Q(30,'Which statement is INCORRECT about second-order systems?',['Underdamped systems have complex poles','Overdamped systems have real poles','Critically damped systems have repeated poles','Underdamped systems have no oscillation'],3,'Underdamped systems have complex conjugate poles and do oscillate while settling.')
+]},
+{id:'le3',name:'Long Exam 3',meta:'30 items · right minus 0.5 × wrong',scoring:'penalty',qs:[
+Q(1,'Which of the following best defines a block diagram in control systems?',['A graphical plot of the system output versus time','A pictorial representation of the cause-and-effect relationship between input and output','A numerical table used to compute system poles','A mathematical method used only for nonlinear systems'],1,'A block diagram shows how signals flow between components, linking each input to its output.'),
+Q(2,'In a canonical feedback control system, G represents the ____.',['Direct or forward transfer function','Feedback transfer function','Closed-loop transfer function','Primary feedback ratio'],0,'G is the forward path. H is the feedback path.'),
+Q(3,'In the canonical feedback system, the product GH is called the ____.',['Error ratio','Primary feedback ratio','Open-loop transfer function','Closed-loop transfer function'],2,'GH is feedback signal over error signal, B(s)/E(s), the open-loop transfer function. The error ratio is E/R = 1/(1+GH) and the primary feedback ratio is B/R = GH/(1+GH).',null,'Some textbooks also call GH the primary feedback ratio. Open-loop transfer function is the standard name.'),
+Q(4,'For a negative feedback system with forward transfer function G and feedback transfer function H, the closed-loop transfer function is ____.',['G/(1+GH)','G/(1−GH)','H/(1+GH)','GH/(1+G)'],0,'Negative feedback: C/R = G/(1 + GH). Positive feedback would use 1 − GH.'),
+Q(5,'Two blocks G1 and G2 connected in cascade may be reduced into ____.',['G1 + G2','G1 − G2','G1G2','G1/G2'],2,'Blocks in series multiply.'),
+Q(6,'Two blocks G1 and G2 connected in parallel with additive outputs may be reduced into ____.',['G1G2','G1 + G2','G1/(1+G2)','G2/(1+G1)'],1,'Parallel paths with a summing junction add.'),
+Q(7,'In reducing complicated block diagrams, which step is generally performed first?',['Convert the block diagram to a signal flow graph','Eliminate the major feedback loop immediately','Combine all cascade blocks','Shift all summing points to the right'],2,'The usual order is cascade blocks, then parallel blocks, then minor feedback loops, then moving summing or pickoff points as needed.'),
+Q(8,'A unity negative feedback system has forward transfer function G(s) = 8/(s + 4). What is the closed-loop transfer function?',['8/(s+4)','8/(s+12)','(s+4)/(s+12)','8/(s−4)'],1,'Unity feedback means H = 1.',['T = G/(1 + G) = (8/(s+4)) / (1 + 8/(s+4))','Multiply top and bottom by (s + 4)','T = 8/(s + 4 + 8) = 8/(s + 12)']),
+Q(9,'A forward path contains two cascade blocks: G1(s) = 1/(s+2); G2(s) = 6/s. What is the equivalent transfer function?',['6/(s²+2s)','(s+2)/(6s)','6s/(s+2)','(s+8)/(s²+2s)'],0,'Cascade blocks multiply.',['G = G1 × G2 = (1/(s+2)) × (6/s)','= 6/(s(s + 2))','= 6/(s² + 2s)']),
+Q(10,'A negative feedback system has G(s) = K/(s+3); H(s) = 4. Which expression correctly represents the closed-loop transfer function?',['K/(s+3+4K)','K/(s+3−K)','4K/(s+3+K)','K/(4s+12+K)'],0,'Use T = G/(1 + GH).',['GH = 4K/(s + 3)','T = (K/(s+3)) / (1 + 4K/(s+3))','Multiply top and bottom by (s + 3): T = K/(s + 3 + 4K)']),
+Q(11,'A signal flow graph is best described as ____.',['A graphical representation of simultaneous equations describing a system','A plot of output response against time','A table showing roots of the characteristic equation','A drawing used only for mechanical systems'],0,'Each node is a variable and each branch is one of the simultaneous algebraic relations between them.'),
+Q(12,'In a signal flow graph, a node with only outgoing branches is called a ____.',['Sink','Source','Self-loop','Forward path'],1,'Source (input) node: branches leave and none arrive.'),
+Q(13,'In a signal flow graph, a node with only incoming branches is called a ____.',['Source','Branch','Sink','Loop'],2,'Sink (output) node: branches arrive and none leave.'),
+Q(14,'A self-loop is defined as ____.',['A cascade connection of multiple forward paths','A path from input node to output node','A pair of non-touching loops','A feedback loop consisting of a single branch'],3,'A self-loop starts and ends at the same node through one branch.'),
+Q(15,'The gain of a path in a signal flow graph is obtained by ____.',['Adding all branch gains along the path','Multiplying all branch gains along the path','Subtracting feedback gains from forward gains','Dividing the output node by each branch gain'],1,'Path gain is the product of the branch gains along it.'),
+Q(16,"Mason's Gain Formula is primarily used to determine the ____.",['Transfer function of a system represented by a signal flow graph','Rise time of a second-order system','Percent overshoot of a closed-loop system','Root locus of a transfer function'],0,"Mason's formula gives the overall gain from a source node to a sink node: T = ΣPkΔk / Δ."),
+Q(17,"In Mason's Gain Formula, Δ is computed as ____.",['Sum of all forward path gains','Product of all loop gains','1 − sum of individual loop gains + sum of products of two non-touching loop gains − …','Difference between the input node and output node'],2,'Δ = 1 − ΣL + ΣLiLj (non-touching pairs) − ΣLiLjLk (non-touching triples) + …'),
+Q(18,'A signal flow graph has one forward path with gain P = 10 and one loop with gain L = −2. The loop touches the forward path. What is the transfer function?',['10/(1−(−2))','10/(1+(−2))','10(1−(−2))','10 + (−2)'],0,'Apply Mason with one path and one touching loop.',["Δ = 1 − L = 1 − (−2) = 3",'The loop touches the path, so Δ1 = 1','T = P·Δ1/Δ = 10/(1 − (−2)) = 10/3']),
+Q(19,'A signal flow graph has two forward paths with gains P1 = 3 and P2 = 5. There is one loop with gain L = −1, and the loop touches both forward paths. What is the overall transfer function?',['(3+5)/(1−(−1))','3(5)/(1+(−1))','(3+5)/(1+(−1))','(3−5)/(1−(−1))'],0,'Both paths touch the loop, so both Δk equal 1.',['Δ1 = Δ2 = 1','Δ = 1 − L = 1 − (−1) = 2','T = (P1Δ1 + P2Δ2)/Δ = (3 + 5)/(1 − (−1)) = 8/2 = 4']),
+Q(20,'A signal flow graph has two non-touching loops with gains L1 = −2 and L2 = −4. Which expression correctly gives Δ?',['1−(−2)−(−4)+(−2)(−4)','1+(−2)+(−4)−(−2)(−4)','1−(−2)(−4)','1−(−2)−(−4)'],0,'Non-touching loops add a product term with a plus sign.',['Sum of loops = (−2) + (−4) = −6','Non-touching pair product = (−2)(−4) = 8','Δ = 1 − (−2) − (−4) + (−2)(−4) = 1 + 2 + 4 + 8 = 15']),
+Q(21,'In terms of natural response, a stable system is one whose natural response ____.',['Grows without bound as time approaches infinity','Approaches zero as time approaches infinity','Oscillates with increasing amplitude','Becomes infinite for any input'],1,'Stable means the natural response decays to zero.'),
+Q(22,'In the BIBO definition of stability, a system is stable if ____.',['Every bounded input produces a bounded output','Every bounded input produces an unbounded output','Every unbounded input produces a bounded output','The system has at least one right-half-plane pole'],0,'BIBO = bounded input, bounded output.'),
+Q(23,'A closed-loop system is stable if all its poles are located in the ____.',['Right-half plane','Left-half plane','Imaginary axis only','Origin only'],1,'Poles with negative real parts give decaying terms, so the system is stable.'),
+Q(24,'A closed-loop system with at least one pole in the right-half plane is ____.',['Stable','Marginally stable','Unstable','Conditionally stable'],2,'A right-half-plane pole gives a growing exponential term.'),
+Q(25,'The Routh-Hurwitz Criterion is used to determine ____.',['The exact numerical values of all closed-loop poles','The number of roots in the right-half plane, left-half plane, and imaginary axis','The damping ratio of a second-order system','The steady-state error constant'],1,'It counts roots in each region without solving for them.'),
+Q(26,'In a Routh table, the number of sign changes in the first column indicates the number of roots in the ____.',['Right-half plane','Left-half plane','Imaginary axis only','Origin only'],0,'Each sign change in the first column is one right-half-plane root.'),
+Q(27,'Consider the characteristic equation s³ + 4s² + 5s + 2 = 0. The first column of the Routh table is: 1, 4, 18/4, 2. What can be concluded about the system?',['The system is stable','The system has one right-half-plane pole','The system has two right-half-plane poles','The system is marginally stable'],0,'Count sign changes in the first column.',['Rows: s³: 1, 5 · s²: 4, 2','s¹ element = (4×5 − 1×2)/4 = 18/4 = 4.5','First column: 1, 4, 4.5, 2 (all positive)','No sign changes, so no right-half-plane roots']),
+Q(28,'Consider the characteristic equation s³ + 2s² + 3s + 10 = 0. The first column of the Routh table is: 1, 2, −2, 10. How many right-half-plane roots are present?',['0','1','2','3'],2,'Count the sign changes.',['Rows: s³: 1, 3 · s²: 2, 10','s¹ element = (2×3 − 1×10)/2 = −2','First column signs: + + − +','Changes: 2 → −2 and −2 → 10, so 2 right-half-plane roots']),
+Q(29,'A row of zeros appears in the Routh table. This usually indicates:',['The absence of a feedback path','The presence of a factor that is an even polynomial','The system is automatically stable','The system has only first-order dynamics'],1,'A row of zeros means roots symmetric about the origin (an even polynomial factor). Form the auxiliary polynomial from the row above to continue.'),
+Q(30,'A unity feedback system has open-loop transfer function G(s) = K/(s(s+5)). The characteristic equation is s² + 5s + K = 0. For what condition on K is the closed-loop system stable?',['K < 0','K = 0','K > 0','Any value of K'],2,'For a second-order polynomial, stability needs all coefficients to have the same sign.',['Coefficients: 1, 5, K','1 and 5 are positive, so K must be positive','K > 0'])
+]},
+{id:'midterm',name:'Midterm',meta:'50 items · 2 points each',scoring:'points',qs:[
+Q(1,'A control system can best be described as:',['A collection of electrical circuits designed for signal amplification','A set of mechanical or electronic devices that regulates other systems through control loops','A device used exclusively for measuring system outputs','A mathematical model used to simulate system behavior'],1,'A control system is a set of devices that manages or regulates the behavior of other systems.'),
+Q(2,'Which of the following best describes a disturbance in a control system?',['The desired value of the system output','A signal that improves system stability','A signal that adversely affects the system output','A signal generated by the controller'],2,'A disturbance is an unwanted signal that pushes the output away from the desired value.'),
+Q(3,'Which type of control system does not use feedback to compare the output with the desired input?',['Closed-loop control system','Multi-loop control system','Open-loop control system','Multivariable control system'],2,'Open-loop systems have no feedback path.'),
+Q(4,'An engineer designs a temperature regulation system for a laboratory oven. The heater power is adjusted automatically based on the difference between the measured temperature and the desired temperature. If the room temperature suddenly drops, the system increases heater power to maintain the desired oven temperature. Which concept best explains how the system maintains the desired temperature?',['Feedback control','Feedforward compensation','Open-loop control','Power amplification'],0,'The heater responds to the measured error (measured minus desired temperature), which is feedback.'),
+Q(5,'An automated conveyor system is programmed to run at a constant speed regardless of load variations. However, when heavy items are placed on the conveyor, the speed decreases because the system does not measure or correct the speed error. Which conclusion is most appropriate?',['The system is closed-loop but poorly tuned','The system lacks a manipulated variable','The system operates as an open-loop system','The system is unstable'],2,'A system that does not measure the output or correct the error has no feedback, so it is open-loop. Tuning only applies once a loop exists.'),
+Q(6,'A system is described by the differential equation d²y/dt² + 3 dy/dt + 2y = x. Assuming zero initial conditions, what is the transfer function Y(s)/X(s)?',['1/(s²+3s+2)','s²+3s+2','s/(s²+3s+2)','s²/(s²+3s+2)'],0,'Take the Laplace transform with zero initial conditions.',['s²Y + 3sY + 2Y = X','(s² + 3s + 2)Y = X','Y/X = 1/(s² + 3s + 2)']),
+Q(7,'Which of the following systems cannot be directly represented using a transfer function?',['A linear time-invariant electrical circuit','A mechanical system modeled by linear differential equations','A nonlinear system whose parameters change with time','A dynamic system with zero initial conditions'],2,'Transfer functions need a linear, time-invariant model.'),
+Q(8,'Which of the following statements about transfer functions is NOT correct?',['A transfer function relates the Laplace transform of the output to the Laplace transform of the input.','Transfer functions are defined assuming zero initial conditions.','Transfer functions are commonly used for linear time-invariant systems.','Transfer functions can represent nonlinear time-varying systems directly.'],3,'They cannot represent nonlinear or time-varying systems directly.'),
+Q(9,'Which statement best explains why transfer functions are widely used in control system analysis?',['They eliminate the need for differential equations in system modeling.','They allow interconnected systems to be manipulated using algebraic operations.','They can describe all nonlinear systems exactly.','They replace the need for experimental system analysis.'],1,'In the s-domain, series, parallel and feedback connections become multiplication, addition and simple fractions.'),
+Q(10,'Which fundamental laws are primarily used when deriving transfer functions of electrical networks?',["Ohm's Law and Kirchhoff's Laws","Newton's Laws and Hooke's Law","Maxwell's Equations and Coulomb's Law","Bernoulli's Equation and Continuity Equation"],0,'Circuit analysis uses Ohm\'s law with Kirchhoff\'s voltage and current laws.'),
+Q(11,'For an RC circuit with input voltage Vi(s) and capacitor voltage Vc(s), the transfer function represents:',['Vi(s)/Vc(s)','Vc(s)/Vi(s)','Vi(s) − Vc(s)','Vi(s)Vc(s)'],1,'Transfer function = output over input = Vc(s)/Vi(s).'),
+Q(12,'An electrical network is described by RC dvo(t)/dt + vo(t) = vi. What is the transfer function?',['1/(RCs+1)','RCs+1','RC/(s+1)','s/(RCs+1)'],0,'Transform with zero initial conditions.',['RC·s·Vo + Vo = Vi','Vo(RCs + 1) = Vi','Vo/Vi = 1/(RCs + 1)']),
+Q(13,'Which statement about electrical network transfer functions is TRUE?',['They are derived using time-domain algebra only','They include nonlinear circuit behavior directly','They require nonzero initial conditions','They represent the ratio of output to input in the Laplace domain'],3,'By definition, with zero initial conditions and a linear circuit.'),
+Q(14,'Which characteristic is typical of an ideal operational amplifier?',['Low input impedance','High output impedance','High input impedance','Low voltage gain'],2,'An ideal op amp has infinite input impedance, zero output impedance and infinite gain.'),
+Q(15,'The transfer function of an inverting amplifier, with Z1(s) as the input impedance and Z2(s) as the feedback impedance, is given by:','1 + Z2(s)/Z1(s)|−Z2(s)/Z1(s)|(Z1(s) + Z2(s))/Z2(s)|−Z1(s)/Z2(s)'.split('|'),1,'Inverting gain is minus feedback impedance over input impedance.'),
+Q(16,'An inverting amplifier has input impedance of (20 + 10/s) kΩ and feedback impedance of (15 + 5/s) kΩ, what is the transfer function?',['(3s+1)/(4s²+2s)','−(3s+1)/(4s+2)','(3s+1)/(4s+2)','−(3s+1)/(4s²+2s)'],1,'Use T = −Z2/Z1 and clear the 1/s terms.',['T = −(15 + 5/s)/(20 + 10/s)','Multiply top and bottom by s: −(15s + 5)/(20s + 10)','Factor: −5(3s + 1)/(10(2s + 1)) = −(3s + 1)/(2(2s + 1))','T = −(3s + 1)/(4s + 2)']),
+Q(17,'If the impedance of an op-amp circuit depends on frequency (e.g., capacitors present), the transfer function will:',['Remain constant for all frequencies','Become a function of s','Become independent of input voltage','Eliminate system dynamics'],1,'A capacitor contributes 1/(Cs), so the transfer function depends on s.'),
+Q(18,'Which physical law is typically applied when modeling translational mechanical systems?',["Newton's Second Law","Kirchhoff's Current Law","Ohm's Law","Faraday's Law"],0,'Sum of forces = mass × acceleration.'),
+Q(19,'Which element represents energy storage in translational mechanical systems?',['Damper','Friction','Mass','Gear'],2,'Mass stores kinetic energy. Dampers and friction dissipate energy.',null,'A spring also stores energy but it is not among the choices.'),
+Q(20,'A mass-spring-damper system is governed by M d²x/dt² + B dx/dt + Kx = F(t). What is the transfer function X(s)/F(s)?',['s/(Ms²+Bs+K)','K/(Ms²+Bs+K)','1/(Ms²+Bs+K)','(Ms+B)/(Ms²+Bs+K)'],2,'Transform with zero initial conditions.',['(Ms² + Bs + K)X(s) = F(s)','X(s)/F(s) = 1/(Ms² + Bs + K)']),
+Q(21,'If the mass in a translational system increases while damping and stiffness remain constant, the system will generally:',['Respond faster','Become more sensitive to input disturbances','Respond more slowly due to higher inertia','Become unstable automatically'],2,'More mass lowers ωn = √(K/M), so the response is slower. It does not cause instability.'),
+Q(22,'Which variable is commonly used as the output of a translational mechanical system?',['Angular displacement','Linear displacement','Voltage','Electric current'],1,'Translational output is position x(t).'),
+Q(23,'The rotational form of Newton\'s law can be expressed as:',['T = Jα','T = IR','T = kv','T = ma'],0,'Torque = moment of inertia × angular acceleration.'),
+Q(24,'Which element in a rotational system represents energy dissipation?',['Inertia','Spring','Viscous damper','Shaft'],2,'A viscous damper converts mechanical energy to heat.'),
+Q(25,'The rotational equivalent of mass in mechanical systems is:',['Torque','Moment of inertia','Angular velocity','Power'],1,'Mass ↔ moment of inertia, force ↔ torque, x ↔ θ.'),
+Q(26,'A rotational mechanical system is described by J d²θ/dt² + B dθ/dt + Kθ(t) = T(t). What is the transfer function θ(s)/T(s)?',['1/(Js²+Bs+K)','Js²+Bs+K','s/(Js²+Bs+K)','K/(Js²+Bs+K)'],0,'Same pattern as the translational case.',['(Js² + Bs + K)θ(s) = T(s)','θ(s)/T(s) = 1/(Js² + Bs + K)']),
+Q(27,'If rotational damping increases significantly while inertia remains constant, the system response will likely:',['Oscillate more','Reduce oscillations','Increase natural frequency','Become nonlinear'],1,'ζ = B/(2√(KJ)) rises with B, so oscillation drops. Natural frequency √(K/J) does not depend on B.'),
+Q(28,'Which variable typically represents the output of a rotational mechanical system?',['Angular displacement','Linear displacement','Voltage','Electric current'],0,'Rotational output is angle θ(t).'),
+Q(29,'For two meshed gears, the relationship between angular displacements is:',['r1θ1 = r2θ2','r1θ2 = r2θ1','r1 + r2 = θ1θ2','θ1 = θ2'],0,'The arc length at the contact point is the same for both gears.'),
+Q(30,'If a gear system has N1 = 20 teeth and N2 = 40 teeth, the angular displacement ratio θ2/θ1 is:',['4','2','1','0.5'],3,'Displacement ratio is the inverse of the teeth ratio.',['θ2/θ1 = N1/N2','= 20/40 = 0.5']),
+Q(31,'Why are gear trains used instead of very large gears?',['To increase friction losses','To reduce torque transmission','To obtain large gear ratios using smaller gears','To eliminate inertia'],2,'Several small stages multiply to a large ratio in a compact space.'),
+Q(32,'Which device commonly converts electrical energy into rotational mechanical motion in control systems?',['Transformer','DC motor','Capacitor','Rectifier'],1,'A DC motor turns electrical input into shaft rotation.'),
+Q(33,'In a DC motor, the torque is proportional to:',['Angular velocity','Armature current','Supply voltage only','Motor resistance'],1,'Tm = Kt·ia. Torque follows armature current.'),
+Q(34,'Which factor primarily determines the stall torque of a DC motor?',['Back EMF constant','Applied voltage and motor constant','Rotor inertia only','Load damping only'],1,'At stall ω = 0, so back EMF is zero and the current is set by the supply: Ts = Kt·ea/Ra.',null,'Armature resistance also enters the formula, but of the choices only applied voltage and the motor constant fit.'),
+Q(35,'The time response of a control system is generally composed of which two components?',['Natural response and transient response','Forced response and disturbance response','Transient response and steady-state response','Input response and output response'],2,'Total response = transient part (decays) + steady-state part (what remains).',null,'Natural plus forced response is another standard split, but choice a pairs "natural" with "transient", which mixes the two schemes.'),
+Q(36,'Which type of response describes the behavior of the system immediately after the input is applied and before the steady state is reached?',['Forced response','Natural response','Transient response','Stability response'],2,'The transient response is the part between the input being applied and the system settling.'),
+Q(37,"A control system has poles located far to the left on the negative real axis of the s-plane. What can be inferred about the system's transient response?",['The response decays more slowly','The system becomes unstable','The steady-state error increases','The transient response decays faster'],3,'A large negative real part means e^(−σt) vanishes quickly.'),
+Q(38,'A system subjected to a step input shows oscillations before settling to a constant final value. Which statement best explains this behavior?',['The system contains complex conjugate poles','The system has real poles only','The system has no poles','The system is purely first-order'],0,'Oscillation that decays to a constant comes from complex conjugate poles in the left half-plane.'),
+Q(39,'Which statement best describes the natural response of a system?',['It depends solely on the system characteristics and not on the input','It depends only on the external input signal','It is always constant over time','It is the same as the steady-state response'],0,'The natural response comes from the system\'s own poles. The forced response comes from the input.'),
+Q(40,'An engineer is comparing two control systems. Both systems have the same steady-state output, but one system reaches the final value significantly faster than the other. Which conclusion is most reasonable?',['Both systems have identical pole locations','The faster system likely has poles farther left in the s-plane','The slower system has a higher natural frequency','The faster system has no transient response'],1,'Poles farther left decay faster, so the system settles sooner.'),
+Q(41,'In a first-order system, the time constant represents:',['The time required for the response to reach its final value','The time required for the response to reach 90% of the steady-state value','The time required for oscillations to disappear','The time required for the exponential response to decay to 37% of its initial value'],3,'At t = τ, e^(−t/τ) = e^(−1) ≈ 0.37, so the exponential has decayed to 37% of its initial value.',null,'The same τ is when a step response reaches 63% of its final value. 90% takes about 2.3τ.'),
+Q(42,'For a first-order system subjected to a step input, the output response is typically:',['Oscillatory','Sinusoidal','Exponential','Polynomial'],2,'The step response is 1 − e^(−t/τ), a smooth exponential rise.'),
+Q(43,'Two first-order systems are compared. System A has a time constant of 0.5 s, while System B has a time constant of 2 s. Which statement is correct?',['System A responds faster than System B','System B responds faster than System A','Both systems respond at the same rate','System B has no steady-state value'],0,'A smaller time constant means a faster response. A settles in about 4 × 0.5 = 2 s, B in about 4 × 2 = 8 s.'),
+Q(44,'An engineer wants to design a temperature control system that quickly reaches the desired temperature without oscillation. Which characteristic is most desirable?',['Large time constant','Small time constant','Infinite time constant','Time constant equal to zero'],1,'A small time constant is fast, and a first-order system does not oscillate. Zero is not physically achievable.'),
+Q(45,'Which parameter of a first-order system primarily determines how fast the system reaches steady state?',['Damping ratio','Natural frequency','Time constant','Gain only'],2,'Speed is set by τ = 1/a.'),
+Q(46,'Which parameter determines the rate of oscillation in a second-order system?',['Damping ratio','Natural frequency','Time constant','Gain only'],1,'Oscillation frequency is ωd = ωn√(1−ζ²), set mainly by the natural frequency.',null,'The damping ratio controls how quickly the oscillation dies out, not how fast it cycles.'),
+Q(47,'Which of the following corresponds to an underdamped second-order system?',['Two complex conjugate poles','Two distinct real poles','A single repeated pole','No poles'],0,'Underdamped: 0 < ζ < 1, complex conjugate poles in the left half-plane.'),
+Q(48,'A system has a damping ratio of 1. What type of response will the system exhibit?',['Critically damped','Underdamped','Overdamped','Undamped'],0,'ζ = 1 is critical damping.'),
+Q(49,'A second-order system exhibits large oscillations and significant overshoot in its step response. Which conclusion is most likely correct?',['The damping ratio is greater than 1','The damping ratio is approximately equal to 1','The damping ratio is less than 1','The damping ratio is zero'],2,'Overshoot only occurs for ζ < 1. At ζ = 0 the output would never settle, so ζ < 1 is the best fit.'),
+Q(50,'Two second-order control systems have the same natural frequency, but System A has a larger damping ratio than System B. Which statement is most accurate?',['System A will have more oscillations','System B will have more oscillations','Both systems will respond identically','System A will become unstable'],1,'Less damping means more oscillation, so System B oscillates more.')
+]}
+];
+</script>
+
+<script>
+const S={tab:'le2',mode:'key',filter:'all',ans:{le2:{},le3:{},midterm:{}}};
+const TABS=[['le2','Long Exam 2',30],['le3','Long Exam 3',30],['midterm','Midterm',50],['formulas','Formula sheet',null]];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+const $=function(id){return document.getElementById(id);};
+
+/* header plot */
+function curve(z){
+  var pts=[],T=12,N=240;
+  for(var i=0;i<=N;i++){
+    var t=T*i/N,v;
+    if(z<1){var wd=Math.sqrt(1-z*z);v=1-Math.exp(-z*t)*(Math.cos(wd*t)+z/wd*Math.sin(wd*t));}
+    else if(z===1){v=1-(1+t)*Math.exp(-t);}
+    else{var r=Math.sqrt(z*z-1),p1=z-r,p2=z+r;v=1-(p2*Math.exp(-p1*t)-p1*Math.exp(-p2*t))/(p2-p1);}
+    pts.push((10+t*(320/T)).toFixed(1)+','+(140-v/1.45*130).toFixed(1));
+  }
+  return 'M'+pts.join('L');
+}
+$('plot').innerHTML='<line class="axis" x1="10" y1="140" x2="330" y2="140"/><line class="axis" x1="10" y1="10" x2="10" y2="140"/><line class="ref" x1="10" y1="50.3" x2="330" y2="50.3"/><text class="lbl" x="338" y="54">final value</text><path class="c3" d="'+curve(0.3)+'"/><path class="c2" d="'+curve(1)+'"/><path class="c1" d="'+curve(2)+'"/>';
+
+/* controls */
+function updateControls(){
+  $('tabs').innerHTML=TABS.map(function(t){return '<button type="button" class="tab" data-tab="'+t[0]+'" aria-pressed="'+(S.tab===t[0])+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>';}).join('');
+  var tools=$('tools');
+  if(S.tab==='formulas'){tools.innerHTML='';tools.hidden=true;return;}
+  tools.hidden=false;
+  tools.innerHTML='<div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="key" aria-pressed="'+(S.mode==='key')+'">Answer key</button><button type="button" data-mode="quiz" aria-pressed="'+(S.mode==='quiz')+'">Quiz</button></div>'+
+  '<div class="seg" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="'+(S.filter==='all')+'">All questions</button><button type="button" data-filter="calc" aria-pressed="'+(S.filter==='calc')+'">Worked calculations</button></div>'+
+  '<div class="score" id="score" aria-live="polite"></div>';
+  renderScore();
+}
+function renderScore(){
+  var el=$('score');if(!el)return;
+  if(S.mode!=='quiz'||S.tab==='formulas'){el.innerHTML='';return;}
+  var ex=EXAMS.find(function(e){return e.id===S.tab;});
+  var a=S.ans[ex.id],ans=0,right=0;
+  ex.qs.forEach(function(q){if(a[q.n]!==undefined){ans++;if(a[q.n]===q.a)right++;}});
+  var wrong=ans-right;
+  var sc=ex.scoring==='penalty'?(right-0.5*wrong):right*2;
+  var max=ex.scoring==='penalty'?ex.qs.length:ex.qs.length*2;
+  el.innerHTML='<span>'+ans+'/'+ex.qs.length+' answered</span><span>✓ '+right+'</span><span>✗ '+wrong+'</span><span>Score '+sc+' / '+max+'</span><button type="button" data-reset="1">Reset</button>';
+}
+
+/* cards */
+function card(ex,q){
+  var picked=S.ans[ex.id][q.n],quiz=S.mode==='quiz',reveal=!quiz||picked!==undefined;
+  var opts=q.o.map(function(t,i){
+    var cls='opt',tag='';
+    if(reveal){
+      if(i===q.a){cls+=' ok';tag='<span class="tag">✓ Correct</span>';}
+      else if(quiz&&i===picked){cls+=' bad';tag='<span class="tag">✗ Your answer</span>';}
+    }
+    var inner='<span class="ltr">'+L[i]+'</span><span class="txt">'+esc(t)+'</span>'+tag;
+    if(quiz&&picked===undefined)return '<button type="button" class="'+cls+'" data-q="'+q.n+'" data-pick="'+i+'">'+inner+'</button>';
+    return '<div class="'+cls+'">'+inner+'</div>';
+  }).join('');
+  var why='';
+  if(reveal){
+    why='<div class="why"><span class="k">Answer: '+L[q.a]+'</span>'+esc(q.why);
+    if(q.steps)why+='<ol class="steps">'+q.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
+    if(q.note)why+='<div class="note"><b>Note.</b> '+esc(q.note)+'</div>';
+    why+='</div>';
+  }
+  return '<article class="q" id="'+ex.id+'-'+q.n+'"><div class="qh"><span class="qn">Q'+q.n+'</span><p class="qt">'+esc(q.q)+'</p>'+(q.steps?'<span class="calc">Calc</span>':'')+'</div><div class="opts">'+opts+'</div>'+why+'</article>';
+}
+function strip(ex){
+  return '<section class="sheet"><header><h3>Answer sheet</h3><button type="button" data-copy="'+ex.id+'">Copy list</button></header><div class="chips">'+
+    ex.qs.map(function(q){return '<div class="chip"><span>'+q.n+'</span><b>'+L[q.a]+'</b></div>';}).join('')+'</div></section>';
+}
+
+/* formula sheet */
+function tbl(title,head,rows){
+  return '<section class="ref"><h3>'+esc(title)+'</h3><div class="tw"><table><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></section>';
+}
+function renderFormulas(){
+  return '<div class="exh"><h2>Formula sheet</h2><span>One table per concept, fractions in plain text</span></div>'+
+  tbl('Second-order system: s² + 2ζωn s + ωn²',['Quantity','Formula','Worked example'],[
+    ['Natural frequency','ωn = √(constant term)','s² + 4s + 16 → ωn = 4'],
+    ['Damping ratio','ζ = (s coefficient)/(2ωn)','s² + 6s + 25 → ζ = 6/10 = 0.6'],
+    ['Settling time (2%)','Ts ≈ 4/(ζωn)','ζ = 0.5, ωn = 10 → 4/5 = 0.8 s'],
+    ['Percent overshoot','%OS = 100·exp(−πζ/√(1−ζ²))','Falls as ζ rises'],
+    ['Damped frequency','ωd = ωn√(1−ζ²)','Sets the oscillation rate']])+
+  tbl('Damping cases',['ζ','Poles','Step response'],[
+    ['0','Pair on the imaginary axis','Undamped, sustained oscillation'],
+    ['0 < ζ < 1','Complex conjugate, left half-plane','Underdamped, overshoot and decaying oscillation'],
+    ['1','Repeated real pole','Critically damped, fastest without overshoot'],
+    ['> 1','Two distinct real poles','Overdamped, no overshoot, slower']])+
+  tbl('First-order system with pole at −a',['Quantity','Formula','Note'],[
+    ['Time constant','τ = 1/a','Step response reaches 63% at t = τ'],
+    ['Rise time (10% to 90%)','Tr ≈ 2.2/a','About 2.2τ'],
+    ['Settling time (2%)','Ts ≈ 4/a','About 4τ'],
+    ['Step response of a/(s+a)','1 − e^(−at)','Exponential, no oscillation'],
+    ['Final value for unit step','G(0)','10/(s+2) → 10/2 = 5']])+
+  tbl('Mechanical analogies and gears',['Quantity','Translational','Rotational'],[
+    ['Effort','Force f(t)','Torque T(t)'],
+    ['Displacement','x(t)','θ(t)'],
+    ['Inertia term','M s²','J s²'],
+    ['Viscous damper term','fv s (or B s)','D s (or B s)'],
+    ['Spring term','K','K'],
+    ['Transfer function','1/(Ms² + Bs + K)','1/(Js² + Bs + K)'],
+    ['Gears','—','θ2/θ1 = N1/N2; reflected inertia scales by (N2/N1)²']])+
+  tbl('Block diagram algebra',['Configuration','Equivalent'],[
+    ['Cascade','G1·G2'],['Parallel (summed)','G1 + G2'],['Negative feedback','G/(1 + GH)'],['Positive feedback','G/(1 − GH)'],
+    ['Unity negative feedback','G/(1 + G)'],['Open-loop transfer function','GH'],['Error ratio E/R','1/(1 + GH)'],
+    ['Reduction order','Cascade, parallel, minor loops, then move summing points']])+
+  tbl("Signal flow graphs and Mason's formula",['Item','Definition'],[
+    ['Overall gain','T = Σ Pk·Δk / Δ'],
+    ['Δ','1 − ΣL + Σ(non-touching pairs) − Σ(non-touching triples) + …'],
+    ['Δk','Δ with every loop that touches path k removed'],
+    ['Path gain','Product of branch gains along the path'],
+    ['Source / sink','Only outgoing branches / only incoming branches'],
+    ['Self-loop','Feedback loop made of a single branch']])+
+  tbl('Routh-Hurwitz stability',['Observation','Meaning'],[
+    ['Sign changes in first column','Number of right-half-plane roots'],
+    ['No sign changes','No right-half-plane roots, stable'],
+    ['Row of zeros','Even polynomial factor, use the auxiliary polynomial'],
+    ['Second-order polynomial','Stable when all coefficients are positive'],
+    ['Third-order a3s³ + a2s² + a1s + a0','s¹ element = (a2·a1 − a3·a0)/a2']])+
+  tbl('Op-amp circuits',['Configuration','Transfer function'],[
+    ['Inverting','−Z2(s)/Z1(s)'],['Non-inverting','1 + Z2(s)/Z1(s)'],['Resistor','Z = R'],['Capacitor','Z = 1/(Cs)'],
+    ['Example','Z1 = 20 + 10/s, Z2 = 15 + 5/s → −(3s+1)/(4s+2)']]);
+}
+
+/* render */
+function render(){
+  updateControls();
+  var view=$('view');
+  if(S.tab==='formulas'){view.innerHTML=renderFormulas();return;}
+  var ex=EXAMS.find(function(e){return e.id===S.tab;});
+  var qs=ex.qs.filter(function(q){return S.filter==='all'||q.steps;});
+  var html='<div class="exh"><h2>'+ex.name+'</h2><span>'+ex.meta+(S.filter==='calc'?' · showing '+qs.length+' calculation items':'')+'</span></div>';
+  if(S.mode==='key')html+=strip(ex);
+  else html+='<p class="empty" style="padding-top:0">Pick an answer on each question. The correct answer and working appear after you choose.</p>';
+  html+=qs.map(function(q){return card(ex,q);}).join('');
+  view.innerHTML=html;
+}
+function setTab(id){
+  S.tab=id;render();
+  try{if(location.hash.slice(1)!==id)location.hash=id;}catch(e){}
+  $('view').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){setTab(t.dataset.tab);return;}
+  if(t.dataset.mode){S.mode=t.dataset.mode;render();return;}
+  if(t.dataset.filter){S.filter=t.dataset.filter;render();return;}
+  if(t.dataset.reset){S.ans[S.tab]={};render();return;}
+  if(t.dataset.copy){
+    var ex=EXAMS.find(function(x){return x.id===t.dataset.copy;});
+    var txt=ex.qs.map(function(q){return q.n+'. '+L[q.a];}).join('\n');
+    var done=function(m){t.textContent=m;setTimeout(function(){t.textContent='Copy list';},1600);};
+    try{navigator.clipboard.writeText(txt).then(function(){done('Copied');},function(){done('Copy blocked');});}catch(err){done('Copy blocked');}
+    return;
+  }
+  if(t.dataset.pick!==undefined){
+    var ex2=EXAMS.find(function(x){return x.id===S.tab;});
+    var n=+t.dataset.q;S.ans[ex2.id][n]=+t.dataset.pick;
+    var q=ex2.qs.find(function(z){return z.n===n;});
+    var el=$(ex2.id+'-'+n);
+    el.outerHTML=card(ex2,q);
+    renderScore();
+  }
+});
+function fromHash(){var h=location.hash.slice(1);return TABS.some(function(t){return t[0]===h;})?h:null;}
+window.addEventListener('hashchange',function(){var h=fromHash();if(h&&h!==S.tab){S.tab=h;render();}});
+var h0=fromHash();if(h0)S.tab=h0;
+render();
+</script>
+
+</body></html>
